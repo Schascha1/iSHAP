@@ -200,7 +200,11 @@ class IShapExplainer:
 
             for i in range(len(partition)):
                 for j in range(i + 1, len(partition)):
-                    if G is not None and not G.has_edge(i, j):
+                    if G is not None and not any(
+                        G.has_edge(fi, fj)
+                        for fi in partition[i]
+                        for fj in partition[j]
+                    ):
                         continue
                     
                     merged_coal = tuple(sorted(partition[i] + partition[j]))
